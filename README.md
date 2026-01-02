@@ -1,7 +1,7 @@
 # 🌌 NEBULA CONQUEST
 ### **The Ultimate AI-Powered Multiplayer Strategy Ecosystem**
 
-![Nebula Conquest Hero](./nebula_conquest_hero.png)
+![Nebula Conquest Hero](./nebula_conquest_v2.png)
 
 ---
 
@@ -76,5 +76,4 @@ docker-compose up -d --build
 > **Nebula Conquest** is currently in "Hyper-State" development. All routes are normalized to explicit lowercase to ensure cross-platform stability across the .NET, Python, and Node environments.
 
 ---
-
-© 2026 **Nebula Conquest**. Tactical Core Initialized.
+Made with ❤️ by **Qamer Hassan**
