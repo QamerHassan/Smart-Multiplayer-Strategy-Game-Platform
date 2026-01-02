@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: smsgp-db
+    environment:
+      POSTGRES_DB: SMSGP
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "8ETj7@Zv"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: smsgp-redis
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend/GamePlatform.Api
+      dockerfile: Dockerfile
+    container_name: smsgp-backend
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Database=SMSGP;Username=postgres;Password=8ETj7@Zv
+      - Redis__ConnectionString=redis:6379
+    ports:
+      - "5110:8080"
+    depends_on:
+      - db
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend/game-frontend
+    container_name: smsgp-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5110
+    depends_on:
+      - backend
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: smsgp-ai
+    ports:
+      - "8000:8000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

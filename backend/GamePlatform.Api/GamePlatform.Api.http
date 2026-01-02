@@ -1,0 +1,6 @@
+@GamePlatform.Api_HostAddress = http://localhost:5110
+
+GET {{GamePlatform.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
